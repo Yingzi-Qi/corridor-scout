@@ -12,7 +12,7 @@
     "build:pages": "vite build --config vite.github.config.ts",
     "data:refresh": "python3 -m pipeline.run",
     "test:pipeline": "python3 -m unittest discover -s tests -p 'test_*.py'",
-    "test:data": "node --test tests/*.test.mjs",
+    "test:data": "node --experimental-strip-types --test tests/*.test.mjs",
     "test": "pnpm run test:pipeline && pnpm run test:data",
     "typecheck": "tsc --noEmit",
     "check": "pnpm run typecheck && pnpm test && pnpm run build:pages"
